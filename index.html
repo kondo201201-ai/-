@@ -98,3 +98,1535 @@
       background: var(--yellow);
       box-shadow: var(--shadow);
     }
+
+    .ghost {
+      padding: 10px 15px;
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .primary:hover, .ghost:hover, .choice:hover, .tool:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--line);
+    }
+
+    .comic {
+      position: relative;
+      min-height: 430px;
+      border: 4px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(32, 36, 43, .07) 1px, transparent 1px) 0 0 / 18px 18px,
+        linear-gradient(rgba(32, 36, 43, .07) 1px, transparent 1px) 0 0 / 18px 18px,
+        #ffffff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      left: 24px;
+      top: 26px;
+      max-width: calc(100% - 48px);
+      white-space: nowrap;
+      padding: 15px 17px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 900;
+      line-height: 1.55;
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .bubble::after {
+      content: "";
+      position: absolute;
+      right: 38px;
+      bottom: -22px;
+      width: 28px;
+      height: 28px;
+      background: #fff;
+      border-right: 3px solid var(--line);
+      border-bottom: 3px solid var(--line);
+      transform: rotate(45deg);
+    }
+
+    .worker {
+      position: absolute;
+      inset: auto 18px 4px auto;
+      width: min(330px, 78%);
+      aspect-ratio: 1 / 1.08;
+    }
+
+    .helmet, .face, .body, .arm, .wrench, .drop, .steam, .panel-line { position: absolute; }
+    .face {
+      left: 24%;
+      top: 28%;
+      width: 44%;
+      height: 36%;
+      border: 4px solid var(--line);
+      border-radius: 50% 50% 46% 46%;
+      background: #ffd7a8;
+      z-index: 3;
+    }
+    .helmet {
+      left: 17%;
+      top: 17%;
+      width: 58%;
+      height: 26%;
+      border: 4px solid var(--line);
+      border-radius: 80px 80px 18px 18px;
+      background: var(--yellow);
+      z-index: 4;
+    }
+    .helmet::before {
+      content: "";
+      position: absolute;
+      left: 43%;
+      top: -8%;
+      width: 14%;
+      height: 112%;
+      border-left: 3px solid var(--line);
+      border-right: 3px solid var(--line);
+      background: rgba(255,255,255,.35);
+    }
+    .helmet::after {
+      content: "";
+      position: absolute;
+      left: 5%;
+      bottom: -14px;
+      width: 92%;
+      height: 18px;
+      border: 4px solid var(--line);
+      border-radius: 999px;
+      background: var(--yellow);
+    }
+    .face::before, .face::after {
+      content: "";
+      position: absolute;
+      top: 38%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+    .face::before { left: 27%; }
+    .face::after { right: 27%; }
+    .mouth {
+      position: absolute;
+      left: 38%;
+      top: 64%;
+      width: 24%;
+      height: 10%;
+      border-bottom: 4px solid var(--line);
+      border-radius: 0 0 30px 30px;
+    }
+    .body {
+      left: 16%;
+      bottom: 5%;
+      width: 60%;
+      height: 36%;
+      border: 4px solid var(--line);
+      border-radius: 42px 42px 8px 8px;
+      background: var(--blue);
+      z-index: 1;
+    }
+    .body::before {
+      content: "";
+      position: absolute;
+      left: 42%;
+      top: 0;
+      width: 16%;
+      height: 100%;
+      background: #fff;
+      border-left: 3px solid var(--line);
+      border-right: 3px solid var(--line);
+    }
+    .arm {
+      right: 9%;
+      bottom: 19%;
+      width: 28%;
+      height: 15%;
+      border: 4px solid var(--line);
+      border-radius: 999px;
+      background: #ffd7a8;
+      transform: rotate(-28deg);
+      z-index: 2;
+    }
+    .wrench {
+      right: 3%;
+      bottom: 34%;
+      width: 17%;
+      height: 6%;
+      border: 4px solid var(--line);
+      border-radius: 999px;
+      background: #d9e3ec;
+      transform: rotate(-34deg);
+      z-index: 3;
+    }
+    .drop {
+      left: 8%;
+      bottom: 16%;
+      width: 62px;
+      height: 78px;
+      background: var(--cyan);
+      border: 4px solid var(--line);
+      border-radius: 50% 50% 50% 8px;
+      transform: rotate(-45deg);
+    }
+    .steam {
+      right: 26px;
+      top: 138px;
+      width: 72px;
+      height: 42px;
+      border-top: 6px solid var(--red);
+      border-radius: 50%;
+      transform: rotate(-22deg);
+    }
+    .panel-line {
+      left: -18px;
+      bottom: 92px;
+      width: 150%;
+      height: 4px;
+      background: var(--line);
+      transform: rotate(-9deg);
+      opacity: .18;
+    }
+
+    .section {
+      display: none;
+      min-height: calc(100vh - 16px);
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .section.active { display: grid; }
+
+    .quiz-shell, .result-shell {
+      width: 100%;
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .side-panel, .question-panel, .result-panel {
+      border: 4px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .side-panel {
+      padding: 14px;
+      background: #fdf3d0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 16px;
+      border: 3px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--cyan), var(--yellow));
+      transition: width .25s ease;
+    }
+
+    .mini-comic {
+      flex: 1;
+      min-height: 220px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 28% 22%, #fff 0 2px, transparent 3px) 0 0 / 18px 18px,
+        var(--mini-bg, #e9f7fb);
+      position: relative;
+      overflow: hidden;
+      transition: background .2s ease;
+    }
+
+    .mini-comic::before {
+      content: attr(data-mark);
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--line);
+      border-radius: 50%;
+      background: var(--mini-accent, var(--red));
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      transform: rotate(var(--mini-tilt, -12deg));
+      z-index: 4;
+    }
+
+    .mini-comic::after {
+      content: "";
+      position: absolute;
+      right: 22px;
+      bottom: 12px;
+      width: 92px;
+      height: 92px;
+      border: 4px solid var(--line);
+      border-radius: 50%;
+      background: #ffd7a8;
+      box-shadow: 0 -27px 0 -9px var(--yellow), 0 31px 0 -13px var(--blue);
+      z-index: 2;
+    }
+
+    .mini-caption {
+      position: absolute;
+      left: 14px;
+      right: 82px;
+      top: 14px;
+      padding: 10px 12px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--line);
+      font-weight: 900;
+      line-height: 1.35;
+      z-index: 4;
+    }
+
+    .scene-art,
+    .scene-object,
+    .scene-extra {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .scene-art {
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 145px;
+    }
+
+    .scene-object {
+      left: 10px;
+      bottom: 16px;
+      width: 132px;
+      height: 92px;
+      z-index: 1;
+    }
+
+    .scene-extra {
+      left: 134px;
+      bottom: 30px;
+      width: 62px;
+      height: 62px;
+      z-index: 1;
+    }
+
+    .mini-comic.scene-plan .scene-object {
+      height: 72px;
+      border: 4px solid var(--line);
+      border-radius: 12px;
+      background: #d9e3ec;
+      transform: rotate(-4deg);
+    }
+
+    .mini-comic.scene-plan .scene-object::before,
+    .mini-comic.scene-plan .scene-object::after {
+      content: "";
+      position: absolute;
+      height: 18px;
+      border: 4px solid var(--line);
+      border-radius: 999px;
+      background: var(--cyan);
+    }
+
+    .mini-comic.scene-plan .scene-object::before {
+      left: -18px;
+      top: 18px;
+      width: 98px;
+    }
+
+    .mini-comic.scene-plan .scene-object::after {
+      right: -15px;
+      bottom: 14px;
+      width: 82px;
+      background: var(--yellow);
+    }
+
+    .mini-comic.scene-report .scene-object {
+      border: 4px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: inset 0 20px 0 #f0f4f8;
+    }
+
+    .mini-comic.scene-report .scene-object::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: -15px;
+      width: 54px;
+      height: 22px;
+      border: 4px solid var(--line);
+      border-radius: 8px 8px 0 0;
+      background: var(--yellow);
+    }
+
+    .mini-comic.scene-report .scene-object::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 35px;
+      width: 88px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--red);
+      box-shadow: 0 18px 0 var(--line);
+    }
+
+    .mini-comic.scene-word .scene-object {
+      width: 128px;
+      height: 70px;
+      border: 4px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      transform: rotate(-5deg);
+    }
+
+    .mini-comic.scene-word .scene-object::before {
+      content: "";
+      position: absolute;
+      right: 20px;
+      bottom: -18px;
+      width: 24px;
+      height: 24px;
+      border-right: 4px solid var(--line);
+      border-bottom: 4px solid var(--line);
+      background: #fff;
+      transform: rotate(45deg);
+    }
+
+    .mini-comic.scene-word .scene-object::after {
+      content: "!!";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--red);
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .mini-comic.scene-customer .scene-object {
+      width: 94px;
+      height: 118px;
+      border: 4px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: inset 0 20px 0 var(--cyan);
+    }
+
+    .mini-comic.scene-customer .scene-object::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 42px;
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--line);
+      border-radius: 50%;
+      background: #ffd7a8;
+    }
+
+    .mini-comic.scene-customer .scene-object::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      top: 22px;
+      width: 42px;
+      height: 42px;
+      border: 4px solid var(--line);
+      border-radius: 50% 50% 50% 8px;
+      background: var(--cyan);
+      transform: rotate(-45deg);
+    }
+
+    .mini-comic.scene-consult .scene-object {
+      width: 74px;
+      height: 112px;
+      border: 4px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      transform: rotate(5deg);
+    }
+
+    .mini-comic.scene-consult .scene-object::before {
+      content: "?";
+      position: absolute;
+      inset: 18px 12px 30px;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--line);
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .mini-comic.scene-consult .scene-object::after {
+      content: "";
+      position: absolute;
+      left: 27px;
+      bottom: 9px;
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--line);
+      border-radius: 50%;
+    }
+
+    .mini-comic.scene-after .scene-object {
+      width: 122px;
+      height: 84px;
+      border: 4px solid var(--line);
+      border-radius: 8px;
+      background: var(--yellow);
+      transform: rotate(3deg);
+    }
+
+    .mini-comic.scene-after .scene-object::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: -28px;
+      width: 92px;
+      height: 26px;
+      border: 4px solid var(--line);
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+      background: #fff;
+    }
+
+    .mini-comic.scene-after .scene-object::after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      top: 24px;
+      width: 70px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--line);
+      box-shadow: 0 18px 0 var(--line);
+    }
+
+    .mini-comic.scene-coach .scene-object {
+      width: 76px;
+      height: 76px;
+      border: 4px solid var(--line);
+      border-radius: 50%;
+      background: #ffd7a8;
+      box-shadow: 54px 14px 0 -10px #ffd7a8, 54px 14px 0 -6px var(--line);
+    }
+
+    .mini-comic.scene-coach .scene-object::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -20px;
+      width: 78px;
+      height: 28px;
+      border: 4px solid var(--line);
+      border-radius: 999px 999px 10px 10px;
+      background: var(--yellow);
+    }
+
+    .mini-comic.scene-coach .scene-object::after {
+      content: "";
+      position: absolute;
+      left: 94px;
+      top: -2px;
+      width: 54px;
+      height: 42px;
+      border: 4px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .question-panel {
+      padding: clamp(16px, 2.2vw, 26px);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border: 3px solid var(--line);
+      border-radius: 6px;
+      background: var(--cyan);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .question {
+      margin: 0 0 18px;
+      font-size: clamp(22px, 2.4vw, 31px);
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: center;
+      min-height: 58px;
+      padding: 8px 12px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 4px 4px 0 var(--line);
+      transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+    }
+
+    .choice strong {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--line);
+      border-radius: 50%;
+      background: var(--yellow);
+      font-size: 18px;
+    }
+
+    .choice span {
+      line-height: 1.42;
+      font-weight: 800;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .tool {
+      min-width: 108px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--line);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .tool:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .result-shell {
+      grid-template-columns: .9fr 1.1fr;
+    }
+
+    .result-card {
+      min-height: 300px;
+      height: min(58vh, 430px);
+      border: 4px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-card .burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(180px, 20vw, 245px);
+      height: clamp(180px, 20vw, 245px);
+      background: var(--yellow);
+      clip-path: polygon(50% 0%, 59% 29%, 89% 13%, 73% 42%, 100% 50%, 72% 59%, 88% 88%, 59% 72%, 50% 100%, 41% 72%, 12% 88%, 28% 59%, 0% 50%, 27% 42%, 11% 13%, 41% 29%);
+      transform: translate(-50%, -50%);
+      opacity: .72;
+    }
+
+    .result-face {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(120px, 13vw, 165px);
+      height: clamp(120px, 13vw, 165px);
+      transform: translate(-50%, -50%);
+      border: 5px solid var(--line);
+      border-radius: 50%;
+      background: #ffd7a8;
+      z-index: 2;
+    }
+
+    .result-face::before, .result-face::after {
+      content: "";
+      position: absolute;
+      top: 72px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+
+    .result-face::before { left: 48px; }
+    .result-face::after { right: 48px; }
+
+    .result-mouth {
+      position: absolute;
+      left: 62px;
+      top: 120px;
+      width: 64px;
+      height: 24px;
+      border-bottom: 5px solid var(--line);
+      border-radius: 0 0 80px 80px;
+    }
+
+    .result-panel {
+      padding: clamp(12px, 1.5vw, 18px);
+      background: #fff;
+    }
+
+    .result-name {
+      margin: 0;
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .result-copy {
+      margin: 6px 0 8px;
+      color: #303845;
+      font-weight: 800;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .advice-title {
+      margin: 8px 0 6px;
+      font-size: 16px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .advice {
+      display: grid;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+
+    .advice-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 7px;
+      align-items: start;
+      padding: 6px 8px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #f7fbff;
+      font-weight: 800;
+      line-height: 1.32;
+      font-size: 12.5px;
+    }
+
+    .advice-item b {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 3px solid var(--line);
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+    }
+
+    .facilitator {
+      margin-top: 8px;
+      padding: 7px 8px;
+      border: 3px dashed var(--line);
+      border-radius: 8px;
+      background: #fff9df;
+      font-weight: 800;
+      line-height: 1.35;
+      font-size: 12px;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .share-card {
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      min-height: 52px;
+    }
+
+    .share-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 860px) {
+      .app {
+        width: min(100% - 16px, 520px);
+        padding: 8px 0 18px;
+      }
+
+      .hero, .quiz-shell, .result-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero {
+        gap: 14px;
+        padding: 10px 0 22px;
+      }
+
+      h1 {
+        margin: 12px 0 10px;
+        font-size: clamp(34px, 12vw, 52px);
+      }
+
+      .lead {
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .comic {
+        min-height: 280px;
+      }
+
+      .bubble {
+        left: 14px;
+        top: 16px;
+        max-width: calc(100% - 28px);
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .worker {
+        width: min(250px, 76%);
+      }
+
+      .section {
+        min-height: auto;
+        padding: 6px 0 16px;
+      }
+
+      .quiz-shell, .result-shell {
+        gap: 10px;
+      }
+
+      .side-panel {
+        order: 1;
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .question-panel {
+        order: 2;
+        padding: 14px;
+      }
+
+      .mini-comic {
+        min-height: 150px;
+      }
+
+      .mini-caption {
+        left: 10px;
+        right: 70px;
+        top: 10px;
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+
+      .mini-comic::before {
+        right: 10px;
+        top: 9px;
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+      }
+
+      .mini-comic::after {
+        right: 16px;
+        bottom: 8px;
+        width: 70px;
+        height: 70px;
+        box-shadow: 0 -21px 0 -8px var(--yellow), 0 24px 0 -11px var(--blue);
+      }
+
+      .scene-art {
+        height: 100px;
+        transform: scale(.78);
+        transform-origin: left bottom;
+      }
+
+      .question {
+        margin-bottom: 12px;
+        font-size: 21px;
+      }
+
+      .choices {
+        gap: 8px;
+      }
+
+      .choice {
+        grid-template-columns: 36px 1fr;
+        gap: 9px;
+        min-height: 54px;
+        padding: 8px 10px;
+      }
+
+      .choice strong {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+      }
+
+      .choice span {
+        font-size: 14px;
+      }
+
+      .nav-row {
+        margin-top: 10px;
+      }
+
+      .tool {
+        min-width: 92px;
+        min-height: 40px;
+      }
+
+      .result-card {
+        height: 165px;
+        min-height: 165px;
+        order: 1;
+      }
+
+      .result-panel {
+        order: 2;
+        padding: 14px;
+      }
+
+      .result-name {
+        font-size: 34px;
+      }
+
+      .result-copy {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .advice-item {
+        grid-template-columns: 30px 1fr;
+        font-size: 13px;
+      }
+
+      .advice-item b {
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
+      }
+
+      .share-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .share-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .app {
+        width: calc(100% - 12px);
+      }
+
+      .primary, .ghost {
+        width: 100%;
+      }
+
+      .comic {
+        min-height: 250px;
+      }
+
+      .side-panel, .question-panel, .result-panel, .result-card {
+        border-width: 3px;
+        box-shadow: 4px 4px 0 var(--line);
+      }
+
+      .result-name {
+        font-size: 30px;
+      }
+
+      .advice-title {
+        font-size: 16px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 9mm;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .app {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero, .quiz-shell, .actions, .nav-row {
+        display: none !important;
+      }
+
+      .section, .section.active, #result {
+        display: block !important;
+        min-height: auto;
+        padding: 0;
+      }
+
+      .result-shell {
+        display: block;
+      }
+
+      .result-card {
+        min-height: 112px;
+        height: 112px;
+        margin-bottom: 8px;
+        box-shadow: none;
+        overflow: hidden;
+      }
+
+      .result-card .burst {
+        width: 130px;
+        height: 130px;
+      }
+
+      .result-face {
+        width: 86px;
+        height: 86px;
+      }
+
+      .result-face::before, .result-face::after {
+        top: 32px;
+        width: 8px;
+        height: 8px;
+      }
+
+      .result-face::before { left: 23px; }
+      .result-face::after { right: 23px; }
+
+      .result-mouth {
+        left: 28px;
+        top: 55px;
+        width: 30px;
+        height: 12px;
+        border-bottom-width: 3px;
+      }
+
+      .result-panel {
+        padding: 10px 12px;
+        box-shadow: none;
+      }
+
+      .tag {
+        margin-bottom: 6px;
+        padding: 3px 8px;
+        border-width: 2px;
+        font-size: 11px;
+      }
+
+      .result-name {
+        font-size: 26px;
+      }
+
+      .result-copy {
+        margin: 6px 0 8px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .advice-title {
+        margin: 8px 0 5px;
+        font-size: 15px;
+      }
+
+      .advice {
+        gap: 5px;
+        margin: 5px 0 8px;
+      }
+
+      .advice-item {
+        grid-template-columns: 24px 1fr;
+        gap: 7px;
+        padding: 6px 8px;
+        border-width: 2px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .advice-item b {
+        width: 22px;
+        height: 22px;
+        border-width: 2px;
+        font-size: 11px;
+      }
+
+      .facilitator {
+        margin-top: 7px;
+        padding: 7px 8px;
+        border-width: 2px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .share-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin-top: 8px;
+      }
+
+      .share-card {
+        min-height: 0;
+        padding: 6px;
+        border-width: 2px;
+        font-size: 10.5px;
+        line-height: 1.3;
+      }
+
+      .share-card span {
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section id="start" class="hero">
+      <div>
+        <div class="kicker">現場監督・管理職向け・3分アイスブレイク</div>
+        <h1>感情コントロール診断</h1>
+        <p class="lead">職人さんや協力業者さんをまとめる中で、段取りが崩れたとき、報告が遅れたとき、言いにくい調整が重なったとき。自分の「高ぶり方」と「落ち着き方」を、漫画っぽく楽しく見つけます。</p>
+        <div class="actions">
+          <button class="primary" id="startBtn">診断スタート</button>
+        </div>
+      </div>
+      <div class="comic" aria-label="漫画風の水道工事スタッフ">
+        <div class="bubble">感情は消すより、扱い方を選ぶ！</div>
+        <div class="panel-line"></div>
+        <div class="steam"></div>
+        <div class="drop"></div>
+        <div class="worker">
+          <div class="helmet"></div>
+          <div class="face"><div class="mouth"></div></div>
+          <div class="body"></div>
+          <div class="arm"></div>
+          <div class="wrench"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section" aria-live="polite">
+      <div class="quiz-shell">
+        <aside class="side-panel">
+          <div>
+            <div class="meter-label"><span>進み具合</span><span id="progressText">1 / 7</span></div>
+            <div class="bar"><span id="progressBar"></span></div>
+          </div>
+          <div class="mini-comic scene-plan" id="miniComic" data-mark="段">
+            <div class="mini-caption" id="miniCaption">段取り変更</div>
+            <div class="scene-art">
+              <div class="scene-object"></div>
+              <div class="scene-extra"></div>
+            </div>
+          </div>
+          <div class="facilitator hidden" id="facilitatorNote">
+            進行のコツ：正解探しではなく「自分はどれが多いか」で選んでもらいます。結果はラベル貼りではなく、明日からの対処法の入口として扱います。
+          </div>
+        </aside>
+        <article class="question-panel">
+          <div class="tag" id="sceneTag">場面 1</div>
+          <h2 class="question" id="questionText"></h2>
+          <div class="choices" id="choices"></div>
+          <div class="nav-row">
+            <button class="tool" id="backBtn">戻る</button>
+            <button class="tool" id="resetBtn">最初から</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="result" class="section">
+      <div class="result-shell">
+        <div class="result-card">
+          <div class="burst" id="resultBurst"></div>
+          <div class="result-face"><div class="result-mouth" id="resultMouth"></div></div>
+        </div>
+        <article class="result-panel">
+          <div class="tag">診断結果</div>
+          <h2 class="result-name" id="resultName"></h2>
+          <p class="result-copy" id="resultCopy"></p>
+          <h3 class="advice-title">タイプ別　簡単な対処法</h3>
+          <div class="advice" id="advice"></div>
+          <div class="facilitator" id="discussion"></div>
+          <div class="share-grid">
+            <div class="share-card"><span>ペア共有</span>自分の結果で「当たっている」と思う点を1つ話す。</div>
+            <div class="share-card"><span>現場接続</span>最近の現場で、この反応が出た場面を1つ思い出す。</div>
+            <div class="share-card"><span>次の一手</span>明日から使う対処を1つだけ決める。</div>
+          </div>
+          <div class="actions" style="margin-top:18px">
+            <button class="primary" id="againBtn">もう一度やる</button>
+            <button class="ghost" id="printBtn">結果を印刷</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        scene: "朝の段取り調整",
+        mark: "段",
+        art: "scene-plan",
+        accent: "#2f7dd1",
+        bg: "#e9f7fb",
+        tilt: "-10deg",
+        caption: "段取り変更",
+        text: "朝礼直後、予定外の漏水対応が入り、職人さんと協力業者さんの段取りを組み直す必要が出ました。最初に出やすい反応は？",
+        answers: [
+          ["spark", "すぐ口調が強くなる。まず誰かに言いたくなる"],
+          ["loop", "頭の中で『なんで今？』が何度も回る"],
+          ["tank", "平気な顔で受けるが、内心はかなりきつい"],
+          ["radar", "この後の遅れやクレームが一気に心配になる"],
+          ["care", "職人さんや協力業者さんに負担をかけないよう、自分が抱えようとする"],
+          ["freeze", "一瞬、何から手をつけるか分からなくなる"]
+        ]
+      },
+      {
+        scene: "報告ミス",
+        mark: "報",
+        art: "scene-report",
+        accent: "#ec695c",
+        bg: "#fff0ea",
+        tilt: "8deg",
+        caption: "報告遅れ",
+        text: "協力業者さんからの報告が遅れ、管理会社や元請けへの連絡も遅れました。あなたに近いのは？",
+        answers: [
+          ["spark", "その場で強めに注意したくなる"],
+          ["loop", "後から『言い方が悪かったかも』と考え続ける"],
+          ["tank", "今は飲み込むが、同じことが続くと爆発しそう"],
+          ["radar", "元請け・管理会社・お客様の反応が気になって落ち着かない"],
+          ["care", "相手を責めすぎないよう、自分で穴埋めする"],
+          ["freeze", "注意したいのに言葉がまとまらない"]
+        ]
+      },
+      {
+        scene: "現場の一言",
+        mark: "言",
+        art: "scene-word",
+        accent: "#b483f0",
+        bg: "#f3edff",
+        tilt: "-7deg",
+        caption: "強い一言",
+        text: "現場でベテラン職人さんから『それ、前にも言ったよね』と強めに言われました。",
+        answers: [
+          ["spark", "反射的に言い返したくなる"],
+          ["loop", "帰ってからもその一言が頭に残る"],
+          ["tank", "その場では笑って流すが、後で腹が立つ"],
+          ["radar", "監督として信頼されていないのかと不安になる"],
+          ["care", "空気を悪くしないよう、こちらが謝る"],
+          ["freeze", "返事が出ず、作業に集中しにくくなる"]
+        ]
+      },
+      {
+        scene: "お客様対応",
+        mark: "客",
+        art: "scene-customer",
+        accent: "#63c7d9",
+        bg: "#e8fbff",
+        tilt: "10deg",
+        caption: "急ぎの依頼",
+        text: "お客様から強い口調で急かされました。あなたの中で起きやすいことは？",
+        answers: [
+          ["spark", "顔や声にムッとした感じが出やすい"],
+          ["loop", "対応後も会話を何度も再生してしまう"],
+          ["tank", "仕事だから我慢するが、疲れが残る"],
+          ["radar", "トラブルが大きくならないか心配になる"],
+          ["care", "相手を優先しすぎて無理な約束をしそうになる"],
+          ["freeze", "急に判断が鈍り、確認が増える"]
+        ]
+      },
+      {
+        scene: "関係者への相談",
+        mark: "相",
+        art: "scene-consult",
+        accent: "#5cbf79",
+        bg: "#edf9ee",
+        tilt: "-12deg",
+        caption: "相談タイミング",
+        text: "上司や元請けに相談したいことがありますが、相手は忙しそうです。どうなりやすいですか？",
+        answers: [
+          ["spark", "『今言わないと無理』と勢いで話す"],
+          ["loop", "話すタイミングを考えすぎて疲れる"],
+          ["tank", "言わずに自分で抱え、後でしんどくなる"],
+          ["radar", "嫌な顔をされたらどうしようと不安になる"],
+          ["care", "相手の負担を考えて、相談を後回しにする"],
+          ["freeze", "声をかける直前で固まる"]
+        ]
+      },
+      {
+        scene: "帰社後の調整",
+        mark: "残",
+        art: "scene-after",
+        accent: "#f0a13a",
+        bg: "#fff7e3",
+        tilt: "6deg",
+        caption: "残務と手配",
+        text: "一日が終わり、現場確認、写真整理、報告、翌日の手配がまだ残っています。心の中では？",
+        answers: [
+          ["spark", "つい周囲に不満を漏らしたくなる"],
+          ["loop", "今日の失敗や段取りを反省し続ける"],
+          ["tank", "何も言わずに片づけるが、疲れが溜まる"],
+          ["radar", "明日の遅れまで想像して焦る"],
+          ["care", "職人さんや協力業者さんのフォローまで抱えて帰りが遅くなる"],
+          ["freeze", "疲れすぎて次の行動が決まらない"]
+        ]
+      },
+      {
+        scene: "監督・管理職目線",
+        mark: "育",
+        art: "scene-coach",
+        accent: "#334f8d",
+        bg: "#eef3ff",
+        tilt: "-5deg",
+        caption: "声かけ",
+        text: "部下、後輩、協力業者さんの担当者が落ち込んでいます。自分の関わり方で近いのは？",
+        answers: [
+          ["spark", "すぐ改善点を言いたくなる"],
+          ["loop", "自分の指導が悪かったのかと考え込む"],
+          ["tank", "本音を言わず、様子見を続ける"],
+          ["radar", "このまま関係が悪くならないか、事故や品質に響かないか心配になる"],
+          ["care", "相手の気持ちを優先して言うべきことを控える"],
+          ["freeze", "どう声をかけるか迷って動けない"]
+        ]
+      }
+    ];
+
+    const results = {
+      spark: {
+        name: "瞬間スパーク型",
+        color: "#ec695c",
+        copy: "反応が早く、現場を止めずに動かす力があります。一方で、怒りや焦りが声・表情・態度に出ると、職人さんや協力業者さんが萎縮して本題が進みにくくなることがあります。",
+        advice: ["まず6秒だけ間を置く。返事は『確認します』で保留してOK。", "息を吸うより、長く吐く。身体の興奮を先に下げる。", "注意するときは『何が起きたか』『次にどうするか』『誰がいつ動くか』を短く分ける。"],
+        talk: "ファシリテーター問い：強く言ったことで助かった場面と、損した場面を分けて考えてみましょう。"
+      },
+      loop: {
+        name: "ぐるぐる思考型",
+        color: "#5b7cfa",
+        copy: "振り返りが丁寧で、段取りや連携の改善点を見つける力があります。ただ、頭の中だけで考え続けると、反省・不安・怒りが長引きやすくなります。",
+        advice: ["紙に『事実』と『自分の解釈』を分けて書く。", "考える時間を10分に区切り、最後に次の行動を1つ決める。", "同じ場面を3回以上考えたら、誰かに確認するかメモで外に出す。"],
+        talk: "ファシリテーター問い：考え続けた結果、良くなったことと疲れただけだったことを比べてみましょう。"
+      },
+      tank: {
+        name: "ためこみタンク型",
+        color: "#2f7dd1",
+        copy: "表面上は落ち着いていて、職人さんや協力業者さんの前で現場を止めない強さがあります。ただし我慢が続くと、後から急に大きく爆発することがあります。",
+        advice: ["小さい違和感のうちに『今ここが気になっています』と言う。", "Iメッセージで『私はこう受け取りました』と伝える。", "限界サインを決める。黙る、ため息が増える、確認が雑になるなど。"],
+        talk: "ファシリテーター問い：自分の限界サインは周りから見えるか、見えないかを話してみましょう。"
+      },
+      radar: {
+        name: "不安レーダー型",
+        color: "#63c7d9",
+        copy: "先のリスクに気づく力があり、安全・品質・納期のトラブル予防に向いています。一方で、最悪の展開を想像しすぎると、今できる行動が見えにくくなります。",
+        advice: ["『今できること』を1つだけ決めて実行する。", "足裏、手の感覚、呼吸など身体に意識を戻す。", "心配事は『確認が必要なこと』と『今は考えても変わらないこと』に分ける。"],
+        talk: "ファシリテーター問い：心配が役に立った場面と、動きを止めた場面を分けてみましょう。"
+      },
+      care: {
+        name: "気づかいオーバー型",
+        color: "#5cbf79",
+        copy: "周りをよく見て、チームを支える力があります。ただし相手を優先しすぎると、無理を抱えて後から腹が立つことがあります。",
+        advice: ["引き受ける前に『今の自分の余力』を確認する。", "断る練習文は『今は難しいです。○時なら確認できます』。", "調整することと、全部背負うことを分ける。"],
+        talk: "ファシリテーター問い：頼られることと抱えすぎることの境目はどこか、現場の例で考えてみましょう。"
+      },
+      freeze: {
+        name: "フリーズ型",
+        color: "#b483f0",
+        copy: "慎重に受け止める力があります。ただ、急な圧や情報量が多い場面では、頭が真っ白になって監督としての次の一手が出にくくなります。",
+        advice: ["即答せず『少し確認してから返します』と言う。", "選択肢を2つに絞る。A案で行くか、B案で行くか。", "作業を小さくする。まず電話、次に写真、次に報告。"],
+        talk: "ファシリテーター問い：固まったとき、周りにどう声をかけてもらうと動きやすいか共有しましょう。"
+      }
+    };
+
+    const state = {
+      index: 0,
+      answers: [],
+      scores: { spark: 0, loop: 0, tank: 0, radar: 0, care: 0, freeze: 0 }
+    };
+
+    const start = document.getElementById("start");
+    const quiz = document.getElementById("quiz");
+    const result = document.getElementById("result");
+    const questionText = document.getElementById("questionText");
+    const choices = document.getElementById("choices");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const sceneTag = document.getElementById("sceneTag");
+    const backBtn = document.getElementById("backBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const facilitatorNote = document.getElementById("facilitatorNote");
+    const miniComic = document.getElementById("miniComic");
+    const miniCaption = document.getElementById("miniCaption");
+
+    document.getElementById("startBtn").addEventListener("click", showQuiz);
+    document.getElementById("againBtn").addEventListener("click", resetAll);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    resetBtn.addEventListener("click", resetAll);
+    backBtn.addEventListener("click", goBack);
+
+    function showQuiz() {
+      start.style.display = "none";
+      result.classList.remove("active");
+      quiz.classList.add("active");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = questions[state.index];
+      sceneTag.textContent = `場面 ${state.index + 1}：${item.scene}`;
+      questionText.textContent = item.text;
+      miniComic.dataset.mark = item.mark;
+      miniComic.className = `mini-comic ${item.art}`;
+      miniComic.style.setProperty("--mini-accent", item.accent);
+      miniComic.style.setProperty("--mini-bg", item.bg);
+      miniComic.style.setProperty("--mini-tilt", item.tilt);
+      miniCaption.textContent = item.caption;
+      progressText.textContent = `${state.index + 1} / ${questions.length}`;
+      progressBar.style.width = `${((state.index + 1) / questions.length) * 100}%`;
+      backBtn.disabled = state.index === 0;
+      choices.innerHTML = "";
+
+      item.answers.forEach(([type, label], answerIndex) => {
+        const button = document.createElement("button");
+        button.className = "choice";
+        button.type = "button";
+        button.innerHTML = `<strong>${answerIndex + 1}</strong><span>${label}</span>`;
+        button.addEventListener("click", () => choose(type));
+        choices.appendChild(button);
+      });
+    }
+
+    function choose(type) {
+      const previous = state.answers[state.index];
+      if (previous) state.scores[previous] -= 1;
+      state.answers[state.index] = type;
+      state.scores[type] += 1;
+
+      if (state.index < questions.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function goBack() {
+      if (state.index === 0) return;
+      const previous = state.answers[state.index - 1];
+      if (previous) {
+        state.scores[previous] -= 1;
+        state.answers[state.index - 1] = undefined;
+      }
+      state.index -= 1;
+      renderQuestion();
+    }
+
+    function showResult() {
+      const topType = Object.entries(state.scores).sort((a, b) => b[1] - a[1])[0][0];
+      const data = results[topType];
+      quiz.classList.remove("active");
+      result.classList.add("active");
+      document.getElementById("resultName").textContent = data.name;
+      document.getElementById("resultCopy").textContent = data.copy;
+      document.getElementById("discussion").textContent = data.talk;
+      document.getElementById("resultBurst").style.background = data.color;
+      document.getElementById("resultMouth").style.borderBottomColor = data.color === "#ec695c" ? "#20242b" : "#20242b";
+
+      const advice = document.getElementById("advice");
+      advice.innerHTML = "";
+      data.advice.forEach((text, index) => {
+        const item = document.createElement("div");
+        item.className = "advice-item";
+        item.innerHTML = `<b>${index + 1}</b><span>${text}</span>`;
+        advice.appendChild(item);
+      });
+    }
+
+    function resetAll() {
+      state.index = 0;
+      state.answers = [];
+      Object.keys(state.scores).forEach((key) => state.scores[key] = 0);
+      start.style.display = "grid";
+      quiz.classList.remove("active");
+      result.classList.remove("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
