@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>感情コントロール診断</title>
+  <style>
+    :root {
+      --ink: #20242b;
+      --muted: #5c6675;
+      --line: #232832;
+      --paper: #fffaf0;
+      --blue: #2f7dd1;
+      --cyan: #63c7d9;
+      --yellow: #ffd15c;
+      --red: #ec695c;
+      --green: #5cbf79;
+      --shadow: 6px 6px 0 #20242b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99, 199, 217, .45) 0 7rem, transparent 7.2rem),
+        radial-gradient(circle at 84% 18%, rgba(255, 209, 92, .55) 0 6rem, transparent 6.2rem),
+        linear-gradient(135deg, #f8fbff 0%, #fff7e3 52%, #edf8f1 100%);
+      min-height: 100vh;
+      letter-spacing: 0;
+    }
+
+    button, input { font: inherit; }
+
+    .app {
+      width: min(1160px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 6px 0 10px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 92vh;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 3px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--line);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(38px, 6.2vw, 76px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 0 0 24px;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.8;
+      color: #323945;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .primary, .ghost {
+      min-height: 48px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+    }
+
+    .primary {
+      padding: 11px 18px;
+      background: var(--yellow);
+      box-shadow: var(--shadow);
+    }
